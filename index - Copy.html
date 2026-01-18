@@ -1,0 +1,69 @@
+<html>
+<head>
+    <title> Sum Finder App by Kamal Sir </title> 
+    <style>
+        * { font-size: 50px; text-align:center;} 
+        body { background-color: pink; } [cite: 11]
+        .btn { width:50%; margin-left:5%; border-radius:50px; }
+        .btn:hover { background-color:red; color:white; } 
+    </style>
+</head>
+<body>
+    <h1> Sum Finder App </h1> 
+    <form onsubmit="find()">
+        <input type="number" id="num" placeholder="enter integer" />
+        <br/><br/> 
+        <input type="submit" value="M1" class="btn"/> 
+        <input type="submit" value="M2" class="btn"/> 
+        <input type="submit" value="M3" class="btn"/>
+    </form>
+    <h2 id="msg"></h2> 
+
+    <script>
+        function find() {
+            event.preventDefault(); 
+            let num = document.getElementById("num"); 
+            let btn = document.activeElement.value; 
+            let msg = document.getElementById("msg"); 
+
+            // Validation logic
+            if (num.value === "") { 
+                alert("please enter integer"); 
+                msg.innerHTML = ""; 
+                num.focus(); 
+                return; 
+            }
+
+            let n = parseInt(num.value); 
+            // Method 1: While Loop
+            if (btn === "M1") { 
+                let i = 1;
+                let s = 0;
+                while(i <= n) { 
+                    s = s + i; 
+                    i++;
+                }
+                msg.innerHTML = "M1 -> sum = " + s; 
+            } 
+            // Method 2: Do-While Loop
+            else if (btn === "M2") { 
+                let i = 1; 
+                let s = 0; 
+                do {
+                    s = s + i; 
+                    i++;
+                } while(i <= n); 
+                msg.innerHTML = "M2 -> sum = " + s; 
+            } 
+            // Method 3: For Loop (Completed)
+            else if (btn === "M3") { 
+                let s = 0;
+                for (let i = 1; i <= n; i++) {
+                    s = s + i;
+                }
+                msg.innerHTML = "M3 -> sum = " + s;
+            }
+        }
+    </script>
+</body>
+</html>
